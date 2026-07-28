@@ -5,10 +5,12 @@ import '../../models/user_profile.dart';
 import '../../redux/app_state.dart';
 import '../../redux/profile/profile_actions.dart';
 import '../../redux/profile/profile_state.dart';
-import '../../router.dart';
+import '../../app_router.dart';
 import '../../utils/safe_navigator.dart';
 import '../../widgets/profile/avatar_picker_sheet.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -16,7 +18,7 @@ class ProfilePage extends StatelessWidget {
     BuildContext context,
     UserProfile profile,
   ) async {
-    final updatedProfile = await AppRouter.openEditProfile(context, profile);
+    final updatedProfile = await context.router.push<UserProfile>(EditProfileRoute(profile: profile));
     if (updatedProfile == null || !context.mounted) return;
 
     StoreProvider.of<AppState>(
@@ -79,9 +81,9 @@ class ProfilePage extends StatelessWidget {
                                       _QuickLinksRow(
                                         isWide: constraints.maxWidth >= 500,
                                         onPassTap: () =>
-                                            AppRouter.openProfilePass(context),
+                                            context.router.push(const ProfilePassRoute()),
                                         onSettingsTap: () =>
-                                            AppRouter.openSettings(context),
+                                            context.router.push(const SettingsRoute()),
                                       ),
                                       const SizedBox(height: 32),
                                       const Divider(height: 1),
@@ -101,7 +103,7 @@ class ProfilePage extends StatelessWidget {
                                       _OutlinedActionButton(
                                         label: 'ADD FRIENDS',
                                         onPressed: () =>
-                                            AppRouter.openFindFriends(context),
+                                            context.router.push(const FindFriendsRoute()),
                                       ),
                                       const SizedBox(height: 32),
                                     ],

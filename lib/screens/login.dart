@@ -3,12 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import '../utils/safe_navigator.dart';
-import '../router.dart';
+import '../app_router.dart';
 import '../utils/auth_errors.dart';
 import '../utils/validators.dart';
 import '../utils/link_launcher.dart';
 import '../widgets/auth_text_field.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -55,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
       await FirebaseAnalytics.instance.logLogin(loginMethod: 'email');
 
       if (!mounted) return;
-      AppRouter.replaceWithDashboard(context);
+      context.router.replace(MainTabRoute());
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
       setState(() => _authError = authErrorMessage(error));
@@ -67,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _openJoin() {
-    AppRouter.openJoin(context);
+    context.router.push(const JoinRoute());
   }
 
   late final TapGestureRecognizer _privacyRecognizer;

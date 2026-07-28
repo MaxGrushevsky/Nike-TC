@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../providers/workouts_provider.dart';
 import '../../widgets/workouts/workout_thumbnail.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class SavedWorkoutsPage extends StatelessWidget {
   const SavedWorkoutsPage({super.key});
 

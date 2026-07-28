@@ -1,7 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:auto_route/auto_route.dart';
 
-import '../../router.dart';
+import '../../app_router.dart';
 
 class SettingsSection {
   const SettingsSection({
@@ -15,6 +16,7 @@ class SettingsSection {
   final List<String> items;
 }
 
+@RoutePage()
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
@@ -52,10 +54,7 @@ class _SettingsPageState extends State<SettingsPage> {
     await FirebaseAuth.instance.signOut();
     if (!mounted) return;
 
-    Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
-      AppRouter.login,
-      (route) => false,
-    );
+    await context.router.replaceAll([const LoginRoute()]);
   }
 
   void _selectItem(String item) {

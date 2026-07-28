@@ -5,8 +5,10 @@ import '../../data/mock/searchable_friends_mock_data.dart';
 import '../../models/searchable_friend.dart';
 import '../../redux/app_state.dart';
 import '../../redux/profile/profile_actions.dart';
-import '../../router.dart';
+import '../../app_router.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class FriendSearchPage extends StatefulWidget {
   const FriendSearchPage({super.key});
 
@@ -69,7 +71,7 @@ class _FriendSearchPageState extends State<FriendSearchPage> {
   }
 
   Future<void> _openDetails(SearchableFriend friend) async {
-    final blocked = await AppRouter.openFriendSearchDetails(context, friend);
+    final blocked = await context.router.push<bool>(FriendSearchDetailRoute(friend: friend));
     if (blocked != true || !mounted) return;
 
     final blockedIds =

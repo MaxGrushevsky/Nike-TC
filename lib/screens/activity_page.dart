@@ -5,10 +5,9 @@ import '../bloc/activity/activity_bloc.dart';
 import '../bloc/activity/activity_event.dart';
 import '../bloc/activity/activity_state.dart';
 import '../models/activity_item.dart';
-import '../router.dart';
+import 'package:auto_route/auto_route.dart';
+import '../app_router.dart';
 import '../utils/activity_formatters.dart';
-import 'activity/add_activity_page.dart';
-import 'activity/activity_filter_page.dart';
 
 enum ActivityTab {
   history('History'),
@@ -43,11 +42,8 @@ class _ActivityPageState extends State<ActivityPage>
   }
 
   Future<void> _openAddActivity() async {
-    final activity = await Navigator.of(context).push<ActivityItem>(
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => const AddActivityPage(),
-      ),
+    final activity = await context.router.push<ActivityItem>(
+      const AddActivityRoute(),
     );
 
     if (activity == null || !mounted) return;
@@ -55,9 +51,8 @@ class _ActivityPageState extends State<ActivityPage>
   }
 
   Future<void> _openFilter(String selectedFilter) async {
-    final filter = await ActivityFilterPage.show(
-      context,
-      selectedFilter: selectedFilter,
+    final filter = await context.router.push<String>(
+      ActivityFilterRoute(selectedFilter: selectedFilter),
     );
 
     if (filter == null || !mounted) return;
@@ -117,7 +112,7 @@ class _ActivityPageState extends State<ActivityPage>
       child: Row(
         children: [
           IconButton(
-            onPressed: () => AppRouter.openProfile(context),
+            onPressed: () => context.router.push(const ProfileRoute()),
             icon: const Icon(Icons.account_circle_outlined, size: 30),
           ),
           const Spacer(),
@@ -273,7 +268,7 @@ class _ActivityListItem extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: () => AppRouter.openActivityDetail(context, activity),
+          onTap: () => context.router.push(ActivityDetailRoute(activity: activity)),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(

@@ -3,7 +3,9 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../models/activity_item.dart';
 import '../../utils/activity_formatters.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class ActivityDetailPage extends StatelessWidget {
   const ActivityDetailPage({super.key, required this.activity});
 

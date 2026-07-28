@@ -1,7 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/mock/activity_mock_data.dart';
 
+@RoutePage()
 class ActivityFilterPage extends StatelessWidget {
   const ActivityFilterPage({
     super.key,
@@ -26,22 +28,12 @@ class ActivityFilterPage extends StatelessWidget {
 
           return ListTile(
             title: Text(option),
-            trailing: isSelected ? const Icon(Icons.check, color: Colors.black) : null,
-            onTap: () => Navigator.pop(context, option),
+            trailing: isSelected
+                ? const Icon(Icons.check, color: Colors.black)
+                : null,
+            onTap: () => context.router.maybePop(option),
           );
         },
-      ),
-    );
-  }
-
-  static Future<String?> show(
-    BuildContext context, {
-    required String selectedFilter,
-  }) {
-    return Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => ActivityFilterPage(selectedFilter: selectedFilter),
       ),
     );
   }

@@ -4,7 +4,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../core/webview_bootstrap.dart';
 import '../../models/inbox_message.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class InboxDetailPage extends StatefulWidget {
   const InboxDetailPage({super.key, required this.message});
 

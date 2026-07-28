@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../data/repositories/inbox_repository.dart';
 import '../models/inbox_message.dart';
-import '../router.dart';
+import 'package:auto_route/auto_route.dart';
+import '../app_router.dart';
 import '../widgets/common/platform_pull_to_refresh.dart';
 import '../widgets/inbox/dismissible_inbox_message.dart';
 
@@ -26,7 +27,7 @@ class _InboxPageState extends State<InboxPage> {
   }
 
   void _onProfileTap() {
-    AppRouter.openProfile(context);
+    context.router.push(const ProfileRoute());
   }
 
   Future<void> _loadMessages() async {
@@ -132,9 +133,8 @@ class _InboxPageState extends State<InboxPage> {
                                 final message = _messages[index];
                                 return DismissibleInboxMessage(
                                   message: message,
-                                  onTap: () => AppRouter.openInboxDetail(
-                                    context,
-                                    message,
+                                  onTap: () => context.router.push(
+                                    InboxDetailRoute(message: message),
                                   ),
                                   onDelete: () => _deleteMessage(message.id),
                                 );

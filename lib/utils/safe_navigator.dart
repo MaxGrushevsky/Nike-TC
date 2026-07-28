@@ -1,16 +1,17 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
-import '../router.dart';
+import '../app_router.dart';
 
 Future<bool> safePop<T>(BuildContext context, [T? result]) {
-  return Navigator.of(context).maybePop(result);
+  return context.router.maybePop(result);
 }
 
 Future<void> safePopOrWelcome(BuildContext context) async {
-  final didPop = await Navigator.of(context).maybePop();
+  final didPop = await context.router.maybePop();
   if (didPop || !context.mounted) {
     return;
   }
 
-  await Navigator.of(context).pushReplacementNamed(AppRouter.welcome);
+  await context.router.replaceAll([const WelcomeRoute()]);
 }
