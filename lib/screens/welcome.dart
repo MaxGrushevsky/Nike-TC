@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../router.dart';
+import '../app_router.dart';
 import '../services/remote_config_service.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -74,7 +76,7 @@ class WelcomeScreen extends StatelessWidget {
                             shape: const StadiumBorder(),
                             elevation: 0,
                           ),
-                          onPressed: () => AppRouter.openJoin(context),
+                          onPressed: () => context.router.push(const JoinRoute()),
                           child: const Text(
                             'Join',
                             style: TextStyle(
@@ -96,7 +98,7 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                             shape: const StadiumBorder(),
                           ),
-                          onPressed: () => AppRouter.openLogin(context),
+                          onPressed: () => context.router.push(const LoginRoute()),
                           child: const Text(
                             'Log In',
                             style: TextStyle(

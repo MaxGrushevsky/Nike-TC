@@ -4,7 +4,9 @@ import '../../models/user_profile.dart';
 import '../../utils/safe_navigator.dart';
 import '../../utils/validators.dart';
 import '../../widgets/profile/avatar_picker_sheet.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key, required this.profile});
 

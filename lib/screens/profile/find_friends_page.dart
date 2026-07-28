@@ -3,8 +3,9 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 
 import '../../data/mock/suggested_friends_mock_data.dart';
 import '../../models/friend_contact.dart';
-import '../../router.dart';
+import '../../app_router.dart';
 import '../../services/contacts_service.dart';
+import 'package:auto_route/auto_route.dart';
 
 enum FindFriendsTab {
   suggested('Suggested'),
@@ -15,6 +16,7 @@ enum FindFriendsTab {
   final String label;
 }
 
+@RoutePage()
 class FindFriendsPage extends StatefulWidget {
   const FindFriendsPage({super.key});
 
@@ -43,7 +45,7 @@ class _FindFriendsPageState extends State<FindFriendsPage> {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: () => AppRouter.openFriendSearch(context),
+            onPressed: () => context.router.push(const FriendSearchRoute()),
             icon: const Icon(Icons.search),
             tooltip: 'Search',
           ),

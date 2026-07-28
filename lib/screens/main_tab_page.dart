@@ -6,7 +6,9 @@ import '../bloc/activity/activity_event.dart';
 import '../navigation/main_tab.dart';
 import '../services/inbox_persistence_service.dart';
 import '../widgets/inbox/inbox_permissions_dialog.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class MainTabPage extends StatefulWidget {
   const MainTabPage({super.key, this.initialTab = MainTab.workoutsTabIndex});
 

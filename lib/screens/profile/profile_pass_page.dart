@@ -8,7 +8,9 @@ import 'package:screen_brightness/screen_brightness.dart';
 import '../../models/user_profile.dart';
 import '../../redux/app_state.dart';
 import '../../redux/profile/profile_state.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class ProfilePassPage extends StatefulWidget {
   const ProfilePassPage({super.key});
 

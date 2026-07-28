@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../router.dart';
+import 'package:auto_route/auto_route.dart';
+import '../../app_router.dart';
 import '../../widgets/workouts_tab_bar_delegate.dart';
 import 'browse_tab.dart';
 import 'collections_tab.dart';
@@ -45,11 +46,11 @@ class _WorkoutsPageState extends State<WorkoutsPage>
   }
 
   void _onSavedWorkoutsTap() {
-    AppRouter.openSavedWorkouts(context);
+    context.router.push(const SavedWorkoutsRoute());
   }
 
   void _onProfileTap() {
-    AppRouter.openProfile(context);
+    context.router.push(const ProfileRoute());
   }
 
   void _openCollectionsTab() {

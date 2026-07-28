@@ -5,7 +5,9 @@ import '../../models/searchable_friend.dart';
 import '../../redux/app_state.dart';
 import '../../redux/profile/profile_actions.dart';
 import '../../utils/safe_navigator.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class FriendSearchDetailPage extends StatelessWidget {
   const FriendSearchDetailPage({super.key, required this.friend});
 

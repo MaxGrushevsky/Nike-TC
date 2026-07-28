@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../models/activity_item.dart';
 import '../../widgets/activity/activity_form_pickers.dart';
+import 'package:auto_route/auto_route.dart';
 
+@RoutePage()
 class AddActivityPage extends StatefulWidget {
   const AddActivityPage({super.key});
 
