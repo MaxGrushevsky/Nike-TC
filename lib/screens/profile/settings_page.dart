@@ -141,6 +141,15 @@ class _SettingsMenu extends StatelessWidget {
         const _SectionDivider(),
         ListTile(
           title: const Text(
+            'Riverpod Calculator',
+            style: TextStyle(fontWeight: FontWeight.w500),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+          onTap: () => context.router.push(const CalculatorRoute()),
+        ),
+        const _SectionDivider(),
+        ListTile(
+          title: const Text(
             'Log Out',
             style: TextStyle(
               color: Colors.red,

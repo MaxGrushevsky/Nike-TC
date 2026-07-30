@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' hide ChangeNotifierProvider;
 import 'package:provider/provider.dart';
 
 import 'api/exercises_api.dart';
@@ -25,12 +26,14 @@ Future<void> main() async {
   final store = createAppStore();
 
   runApp(
-    StoreProvider<AppState>(
-      store: store,
-      child: ChangeNotifierProvider(
-        create: (_) =>
-            WorkoutsProvider(ExercisesApi(createDio()))..loadWorkouts(),
-        child: const MainApp(),
+    ProviderScope(
+      child: StoreProvider<AppState>(
+        store: store,
+        child: ChangeNotifierProvider(
+          create: (_) =>
+              WorkoutsProvider(ExercisesApi(createDio()))..loadWorkouts(),
+          child: const MainApp(),
+        ),
       ),
     ),
   );
