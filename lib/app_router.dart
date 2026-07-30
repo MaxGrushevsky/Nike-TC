@@ -8,6 +8,7 @@ import 'models/user_profile.dart';
 import 'screens/activity/activity_detail_page.dart';
 import 'screens/activity/activity_filter_page.dart';
 import 'screens/activity/add_activity_page.dart';
+import 'screens/calculator/calculator_page.dart';
 import 'screens/inbox/inbox_detail_page.dart';
 import 'screens/join.dart';
 import 'screens/login.dart';
@@ -58,6 +59,7 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: EditProfileRoute.page, path: '/edit-profile'),
         AutoRoute(page: ProfilePassRoute.page, path: '/profile-pass'),
         AutoRoute(page: SettingsRoute.page, path: '/settings'),
+        AutoRoute(page: CalculatorRoute.page, path: '/calculator'),
         AutoRoute(page: FindFriendsRoute.page, path: '/find-friends'),
         AutoRoute(
           page: FriendSearchRoute.page,
